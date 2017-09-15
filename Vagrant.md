@@ -18,6 +18,7 @@ Multiple Vagrant environments often share the same underlying box, so Vagrant ma
 
 ## Shell scripts
 Shell scripts, at their most basic form, are just a list of commands to run. Therefore, we can make a simple shell script with the commands that we ran earlier, but in a file.
+
 Example:
 ```
 #!/usr/bin/env bash
