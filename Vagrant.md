@@ -28,6 +28,10 @@ rm -rf /var/www
 ln -fs /vagrant /var/www
 ```
 
+```
+config.vm.provision "shell", path: "provision.sh"
+```
+
 # Commands
 
 ## vagrant -v
