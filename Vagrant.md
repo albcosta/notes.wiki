@@ -14,6 +14,17 @@ Boxes contain already-installed operating systems, so they’re usually quite la
 The box required is specified on a per-project basis via config.vm.box in the Vagrantfile.
 Multiple Vagrant environments often share the same underlying box, so Vagrant manages boxes globally, unlike Vagrantfiles, which are managed on a per-project basis. Once a box is downloaded, it can be used by multiple projects. Because Vagrant only uses the boxes as a base image to clone from, there is never any risk of conflicting changes. File modifications in one Vagrant environment never affect another.
 
+# Automated Provisioner Basics
+
+## Shell scripts
+Shell scripts, at their most basic form, are just a list of commands to run. Therefore, we can make a simple shell script with the commands that we ran earlier, but in a file.
+Example:
+`#!/usr/bin/env bash`
+`echo "Installing Apache and setting it up..."`
+`apt-get update >/dev/null 2>&1`
+`apt-get install -y apache2 >/dev/null 2>&1`
+`rm -rf /var/www`
+`ln -fs /vagrant /var/www`
 
 # Commands
 
@@ -36,6 +47,8 @@ Handles connecting and authenticating SSH, and drops you directly into an SSH pr
 
 ## vagrant destroy
 This command stops the running machine Vagrant is managing and destroys all resources that were created during the machine creation process. After running this command, your computer should be left at a clean state, as if you never created the guest machine in the first place.
+Destroying the guest machine will shut it down and remove all traces of it by deleting hard disks, state files, and so on. After destroying the guest machine, the host machine should be returned to a pristine state as if vagrant up was never called.
+Destroying a machine will cause you to lose any changes made to the machine while it was running, including any files or folders created outside of shared folders.
 
 ## vagrant suspend
 This suspends the guest machine Vagrant is managing.
