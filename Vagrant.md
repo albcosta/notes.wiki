@@ -4,7 +4,10 @@ Vagrant is a tool that provides a simple and unified command-line interface to w
 ![](images/img1.JPG)
 
 # Commands
-## Check vagrant version installed
+## vagrant -v
 vagrant --version
-vagrant -v
-
+## vagrant -h
+vagrant --help
+## vagrant init
+vagrant init precise64 http://files.vagrantup.com/precise64.box
+This will involve Vagrant downloading a file that is around 300 MB, but it will save time later since we’ll continue to reuse this file.
