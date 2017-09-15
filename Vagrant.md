@@ -14,6 +14,8 @@ Boxes contain already-installed operating systems, so they’re usually quite la
 The box required is specified on a per-project basis via config.vm.box in the Vagrantfile.
 Multiple Vagrant environments often share the same underlying box, so Vagrant manages boxes globally, unlike Vagrantfiles, which are managed on a per-project basis. Once a box is downloaded, it can be used by multiple projects. Because Vagrant only uses the boxes as a base image to clone from, there is never any risk of conflicting changes. File modifications in one Vagrant environment never affect another.
 
+The box file format is nothing more than a tar file, possibly gzip compressed.
+
 # Automated Provisioner Basics
 
 ## Shell scripts
