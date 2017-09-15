@@ -36,6 +36,12 @@ Vagrant file
 config.vm.provision "shell", path: "provision.sh"
 ```
 
+## Chef
+TODO
+
+## Puppet
+TODO
+
 # Commands
 
 ## vagrant -v
