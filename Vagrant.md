@@ -19,7 +19,9 @@ Multiple Vagrant environments often share the same underlying box, so Vagrant ma
 ## Shell scripts
 Shell scripts, at their most basic form, are just a list of commands to run. Therefore, we can make a simple shell script with the commands that we ran earlier, but in a file.
 
-Example:
+Example
+
+Bash Script
 ```
 #!/usr/bin/env bash
 echo "Installing Apache and setting it up..."
@@ -29,6 +31,7 @@ rm -rf /var/www
 ln -fs /vagrant /var/www
 ```
 
+Vagrant file
 ```
 config.vm.provision "shell", path: "provision.sh"
 ```
