@@ -7,11 +7,12 @@ Per poterla utilizzare, e quindi testare per la prima volta Node.js, è sufficie
 
 Un ruolo importante è ricoperto dal carattere _ (underscore) attraverso il quale è possibile accedere al risultato
  dell'ultima elaborazione. Ad esempio:
-
-```1 + 2 + 3;
+```
+1 + 2 + 3;
 // output: 6
 _ + 4;
 // output: 10
+```
 
 
 
