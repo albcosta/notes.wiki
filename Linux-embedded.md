@@ -27,10 +27,41 @@ A toolchain is the set of tools that compiles source code into executables that 
 * a compiler
 * a linker
 * run-time libraries
+
 Initially, you need one to build the other three elements of an embedded Linux system:
 * the bootloader
 * the kernel
 * the root filesystem.
+
 It has to be able to compile code written in assembly, C, and C++ since these are the languages used in the base open source packages.
+
+## CPU architectures
+The toolchain has to be built according to the capabilities of the target CPU, which includes:
+* CPU architecture: arm, mips, x86_64, and so on
+* Big- or little-endian operation: Some CPUs can operate in both modes, but the machine code is different for each
+* Floating point support: Not all versions of embedded processors implement a hardware floating point unit, in which case, the toolchain can be configured to call a software floating point library instead
+* Application Binary Interface (ABI): The calling convention used for passing parameters between function calls
+
+## Choosing the C library
+The programming interface to the Unix operating system is defined in the C language, which is now defined by the POSIX standards. The C library is the implementation of that interface; it is the gateway to the kernel for Linux programs, as shown in the following diagram. Even if you are writing programs in another language, maybe Java or Python, the respective run-time support libraries will have to call the C library eventually:
+
+APPLICATION -> C LIBRARY -> LINUX KERNEL
+Whenever the C library needs the services of the kernel it will use the kernel system call interface to transition between user space and kernel space.
+There are several C libraries to choose from. The main options are as follows:
+* glibc
+* eglibc
+* uClibc
+* musl libc
+
+# The bootloader
+It is the part that starts the system up and loads the operating system kernel.
+In an embedded Linux system, the bootloader has two main jobs: basic system initialization and the loading of the kernel. In fact, the first job is somewhat subsidiary to the second in that it is only necessary to get as much of the system working as is needed to load the kernel.
+
+## The boot sequence
+* Phase 1: ROM code
+* Phase 2: SPL
+* Phase 3: TPL
+
+
 
 
