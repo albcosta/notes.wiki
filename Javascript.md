@@ -1,3 +1,8 @@
+### CoffeeScript
+CoffeeScript is a programming language that transcompiles to JavaScript. It adds syntactic sugar inspired by Ruby, Python and Haskell in an effort to enhance JavaScript's brevity and readability.[3] Specific additional features include list comprehension and pattern matching.
+
+### TypeScript
+
 ### ES2015
 ECMAScript 2015 Language specification
 http://www.ecma-international.org/ecma-262/6.0/
