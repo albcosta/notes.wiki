@@ -3,7 +3,7 @@
 ```
 vagrant box add laravel/homestead
 ```
-# Create folder C:/VM/
+# Create VM folder
 ```
 cd C:/
 mkdir VM
