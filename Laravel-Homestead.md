@@ -1,6 +1,8 @@
 # Install Vagrant
 # Installing The Homestead Vagrant Box
+```
 vagrant box add laravel/homestead
+```
 # Create folder C:/VM/
 ```
 cd C:/
