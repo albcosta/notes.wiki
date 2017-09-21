@@ -1,5 +1,5 @@
 # Install Vagrant
-# Installing The Homestead Vagrant Box
+# Installing the Homestead Vagrant Box
 ```
 vagrant box add laravel/homestead
 ```
