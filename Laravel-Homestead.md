@@ -18,5 +18,5 @@ git clone https://github.com/laravel/homestead.git Homestead
 init.bat
 ```
 # Generate SSH keys
-Download PuttyGen https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
 Generate keys and set the key files in Homestead.yaml
+ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
