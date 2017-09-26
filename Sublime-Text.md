@@ -47,6 +47,7 @@ https://www.emmet.io/
 
 * Side​Bar​Enhancements
 Enhancements to Sublime Text sidebar. Files and folders.
+
 https://packagecontrol.io/packages/SideBarEnhancements
 
 * Sublime​Linter
@@ -63,10 +64,12 @@ https://packagecontrol.io/packages/HTML5
 
 * Git
 Plugin for some git integration into sublime text
+
 https://packagecontrol.io/packages/Git
 
 * Doc​Blockr
 Simplifies writing DocBlock comments in Javascript, PHP, CoffeeScript, Actionscript, C & C++
+
 https://packagecontrol.io/packages/DocBlockr
 
 
