@@ -35,11 +35,13 @@ Snippets can be stored under any package’s folder, but to keep it simple while
 # USEFUL PACKAGES
 
 * HTMLBeautify
+
 A plugin for Sublime Text that formats (indents) HTML source code. It makes code easier for humans to read.
 
 https://packagecontrol.io/packages/HTMLBeautify
 
 * EMMET
+
 Emmet for Sublime Text
 
 https://packagecontrol.io/packages/Emmet
@@ -49,36 +51,45 @@ Emmet — the essential toolkit for web-developers
 https://www.emmet.io/
 
 * Side​Bar​Enhancements
+
 Enhancements to Sublime Text sidebar. Files and folders.
 
 https://packagecontrol.io/packages/SideBarEnhancements
 
 * Sublime​Linter
+
 https://packagecontrol.io/packages/SublimeLinter
 
 * BracketHighlighter
+
 https://packagecontrol.io/packages/BracketHighlighter
 
 * Sublime​Code​Intel
+
 https://packagecontrol.io/packages/SublimeCodeIntel
 
 * HTML5
+
 https://packagecontrol.io/packages/HTML5
 
 * Git
+
 Plugin for some git integration into sublime text
 
 https://packagecontrol.io/packages/Git
 
 * Doc​Blockr
+
 Simplifies writing DocBlock comments in Javascript, PHP, CoffeeScript, Actionscript, C & C++
 
 https://packagecontrol.io/packages/DocBlockr
 
 * Material Theme
+
 https://packagecontrol.io/packages/Material%20Theme
 
 * HTML-CSS-JS Prettify
+
 https://packagecontrol.io/packages/HTML-CSS-JS%20Prettify
 
 
