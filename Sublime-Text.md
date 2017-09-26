@@ -15,7 +15,10 @@ To create a new snippet, select Tools | New Snippet…. Sublime Text will presen
 Snippets can be stored under any package’s folder, but to keep it simple while you’re learning, you can save them to your Packages/User folder.
 
 # USEFUL COMMANDS
-
+* Ctrl + Shift + Up -> Move line or selection up/down
+* Ctrl + D -> Select word - repeat to select other occurrences
+* Ctrl + M -> Go to matching parentheses
+* Ctrl + Shift + M -> Select all contents of the current parentheses
 
 # USEFUL PACKAGES
 
