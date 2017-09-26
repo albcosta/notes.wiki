@@ -68,10 +68,6 @@ https://packagecontrol.io/packages/BracketHighlighter
 
 https://packagecontrol.io/packages/SublimeCodeIntel
 
-* HTML5
-
-https://packagecontrol.io/packages/HTML5
-
 * Git
 
 Plugin for some git integration into sublime text
