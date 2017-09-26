@@ -19,6 +19,17 @@ Snippets can be stored under any package’s folder, but to keep it simple while
 * Ctrl + D -> Select word - repeat to select other occurrences
 * Ctrl + M -> Go to matching parentheses
 * Ctrl + Shift + M -> Select all contents of the current parentheses
+* Ctrl + Shift + D -> Duplicate line(s)
+* Ctrl + P -> Quick-open files by name
+* Ctrl + R -> Go to class or function
+* Ctrl + F -> Find
+* Ctrl + Shift + F -> Find in files
+* Ctrl + K then Ctrl + U -> Transform to uppercase
+* Ctrl + K then Ctrl + L -> Transform to lowercase
+* Ctrl + K then B -> Toggle sidebar
+* Alt + Shift + [1-2-3-4-5] -> Split window into n columns
+* Ctrl + [1,2,3,4] -> focus to column
+* Ctrl + Shift + [1,2,3,4] -> Move file to specified column
 
 # USEFUL PACKAGES
 
