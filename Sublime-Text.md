@@ -30,6 +30,7 @@ Snippets can be stored under any package’s folder, but to keep it simple while
 * Alt + Shift + [1-2-3-4-5] -> Split window into n columns
 * Ctrl + [1,2,3,4] -> focus to column
 * Ctrl + Shift + [1,2,3,4] -> Move file to specified column
+* F6 -> Spell check
 
 # USEFUL PACKAGES
 
