@@ -34,12 +34,6 @@ Snippets can be stored under any package’s folder, but to keep it simple while
 
 # USEFUL PACKAGES
 
-* HTMLBeautify
-
-A plugin for Sublime Text that formats (indents) HTML source code. It makes code easier for humans to read.
-
-https://packagecontrol.io/packages/HTMLBeautify
-
 * EMMET
 
 Emmet for Sublime Text
