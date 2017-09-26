@@ -41,8 +41,11 @@ https://packagecontrol.io/packages/HTMLBeautify
 
 * EMMET
 Emmet for Sublime Text
+
 https://packagecontrol.io/packages/Emmet
+
 Emmet — the essential toolkit for web-developers
+
 https://www.emmet.io/
 
 * Side​Bar​Enhancements
@@ -72,6 +75,11 @@ Simplifies writing DocBlock comments in Javascript, PHP, CoffeeScript, Actionscr
 
 https://packagecontrol.io/packages/DocBlockr
 
+* Material Theme
+https://packagecontrol.io/packages/Material%20Theme
+
+* HTML-CSS-JS Prettify
+https://packagecontrol.io/packages/HTML-CSS-JS%20Prettify
 
 
 
