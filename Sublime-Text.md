@@ -39,10 +39,11 @@ A plugin for Sublime Text that formats (indents) HTML source code. It makes code
 
 https://packagecontrol.io/packages/HTMLBeautify
 
-* HTML Snippets
-A set of custom HTML snippets for Sublime Text
-
-https://packagecontrol.io/packages/HTML%20Snippets
+* EMMET
+Emmet for Sublime Text
+https://packagecontrol.io/packages/Emmet
+Emmet — the essential toolkit for web-developers
+https://www.emmet.io/
 
 * Doc​Blockr
 Simplifies writing DocBlock comments in Javascript, PHP, CoffeeScript, Actionscript, C & C++
