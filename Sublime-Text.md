@@ -14,18 +14,24 @@ Snippets are smart templates that will insert text for you and adapt it to their
 To create a new snippet, select Tools | New Snippet…. Sublime Text will present you with an skeleton for a new snippet.
 Snippets can be stored under any package’s folder, but to keep it simple while you’re learning, you can save them to your Packages/User folder.
 
+# USEFUL COMMANDS
+
+
 # USEFUL PACKAGES
 
 * HTMLBeautify
 A plugin for Sublime Text that formats (indents) HTML source code. It makes code easier for humans to read.
+
 https://packagecontrol.io/packages/HTMLBeautify
 
 * HTML Snippets
 A set of custom HTML snippets for Sublime Text
+
 https://packagecontrol.io/packages/HTML%20Snippets
 
 * Doc​Blockr
 Simplifies writing DocBlock comments in Javascript, PHP, CoffeeScript, Actionscript, C & C++
+
 https://packagecontrol.io/packages/DocBlockr
 
 
