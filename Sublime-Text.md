@@ -1,13 +1,13 @@
 # Package Control
 The de facto package manager for Sublime Text is Package Control.
+
+https://packagecontrol.io/
 ## Manual installation
 If for some reason the console installation instructions do not work for you (such as having a proxy on your network), perform the following steps to manually install Package Control:
 1. Click the Preferences > Browse Packages… menu
 1. Browse up a folder and then into the Installed Packages/ folder
 1. Download Package Control.sublime-package and copy it into the Installed Packages/ directory
 1. Restart Sublime Text
-
-https://packagecontrol.io/
 
 # SNIPPETS
 Snippets are smart templates that will insert text for you and adapt it to their context.
