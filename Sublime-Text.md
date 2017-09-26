@@ -8,3 +8,14 @@ To create a new snippet, select Tools | New Snippet…. Sublime Text will presen
 Snippets can be stored under any package’s folder, but to keep it simple while you’re learning, you can save them to your Packages/User folder.
 
 
+# PACKAGES
+
+* HTMLBeautify
+
+* HTML Snippets
+https://packagecontrol.io/packages/HTML%20Snippets
+
+* Doc​Blockr
+https://packagecontrol.io/packages/DocBlockr
+
+
