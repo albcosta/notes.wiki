@@ -1,4 +1,11 @@
+# Package Control
 The de facto package manager for Sublime Text is Package Control.
+## Manual installation
+If for some reason the console installation instructions do not work for you (such as having a proxy on your network), perform the following steps to manually install Package Control:
+1. Click the Preferences > Browse Packages… menu
+1. Browse up a folder and then into the Installed Packages/ folder
+1. Download Package Control.sublime-package and copy it into the Installed Packages/ directory
+1. Restart Sublime Text
 
 https://packagecontrol.io/
 
@@ -7,15 +14,18 @@ Snippets are smart templates that will insert text for you and adapt it to their
 To create a new snippet, select Tools | New Snippet…. Sublime Text will present you with an skeleton for a new snippet.
 Snippets can be stored under any package’s folder, but to keep it simple while you’re learning, you can save them to your Packages/User folder.
 
-
-# PACKAGES
+# USEFUL PACKAGES
 
 * HTMLBeautify
+A plugin for Sublime Text that formats (indents) HTML source code. It makes code easier for humans to read.
+https://packagecontrol.io/packages/HTMLBeautify
 
 * HTML Snippets
+A set of custom HTML snippets for Sublime Text
 https://packagecontrol.io/packages/HTML%20Snippets
 
 * Doc​Blockr
+Simplifies writing DocBlock comments in Javascript, PHP, CoffeeScript, Actionscript, C & C++
 https://packagecontrol.io/packages/DocBlockr
 
 
