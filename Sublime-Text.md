@@ -100,4 +100,9 @@ Sublime​Linter-phpcs
 
 https://packagecontrol.io/packages/SublimeLinter-phpcs
 
+PHP CS Fixer
+
+https://packagecontrol.io/packages/PHP%20CS%20Fixer
+
+
 
