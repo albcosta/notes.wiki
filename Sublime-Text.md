@@ -82,8 +82,12 @@ https://packagecontrol.io/packages/Material%20Theme
 
 https://packagecontrol.io/packages/HTML-CSS-JS%20Prettify
 
-* Phpcs
+* Php Companion
 
-https://packagecontrol.io/packages/Phpcs
+A Sublime Text 3 plugin that provides cool stuff for PHP 5.3+ coding session.
+
+https://packagecontrol.io/packages/PHP%20Companion
+
+
 
 
