@@ -96,4 +96,8 @@ https://packagecontrol.io/packages/AdvancedNewFile
 
 https://packagecontrol.io/packages/SnippetMaker
 
+Sublime​Linter-phpcs
+
+https://packagecontrol.io/packages/SublimeLinter-phpcs
+
 
