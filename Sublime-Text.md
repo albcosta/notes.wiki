@@ -96,13 +96,17 @@ https://packagecontrol.io/packages/AdvancedNewFile
 
 https://packagecontrol.io/packages/SnippetMaker
 
-Sublime​Linter-phpcs
+* Sublime​Linter-phpcs
 
 https://packagecontrol.io/packages/SublimeLinter-phpcs
 
-PHP CS Fixer
+* PHP CS Fixer
 
 https://packagecontrol.io/packages/PHP%20CS%20Fixer
+
+* Project​Manager
+
+https://packagecontrol.io/packages/ProjectManager
 
 
 
