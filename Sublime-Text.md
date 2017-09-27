@@ -82,5 +82,8 @@ https://packagecontrol.io/packages/Material%20Theme
 
 https://packagecontrol.io/packages/HTML-CSS-JS%20Prettify
 
+* Phpcs
+
+https://packagecontrol.io/packages/Phpcs
 
 
