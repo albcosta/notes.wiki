@@ -92,5 +92,8 @@ https://packagecontrol.io/packages/PHP%20Companion
 
 https://packagecontrol.io/packages/AdvancedNewFile
 
+* Snippet Maker
+
+https://packagecontrol.io/packages/SnippetMaker
 
 
