@@ -1,6 +1,10 @@
 Crontab
 
-crontab -l > cronfile.dat   # Save actual crontab file
+Save actual crontab file
+crontab -l > cronfile.dat
 
-crontab -r                  # Remove crontab file
+Remove crontab file
+crontab -r
 
+Restore all jobs
+crontab < cronfile.dat
