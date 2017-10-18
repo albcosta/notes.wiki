@@ -15,3 +15,9 @@ crontab -r
 **Restore all jobs**
 
 crontab < cronfile.dat
+
+**Edit the list of cronjobs you can run**
+
+sudo crontab -e
+
+
