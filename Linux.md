@@ -1,17 +1,17 @@
 # Crontab
 
-****See what crontabs are currently running
+**See what crontabs are currently running**
 
 sudo crontab -l
 
-****Save actual crontab file
+**Save actual crontab file**
 
 crontab -l > cronfile.dat
 
-****Remove crontab file
+**Remove crontab file**
 
 crontab -r
 
-****Restore all jobs
+**Restore all jobs**
 
 crontab < cronfile.dat
