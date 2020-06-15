@@ -34,5 +34,6 @@ or
 ### Show permissions assigned to a user account
 `SHOW GRANTS FOR 'database_user'@'localhost';`
 
-
+### Change user password
+`ALTER USER 'userName'@'localhost' IDENTIFIED BY 'New-Password-Here'`
 
