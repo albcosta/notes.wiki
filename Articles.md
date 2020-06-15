@@ -1,1 +1,0 @@
-* [Why you should to learn go ?](https://medium.com/@kevalpatel2106/why-should-you-learn-go-f607681fad65)
