@@ -2,7 +2,9 @@
 
 ### Create a database
 `CREATE DATABASE database_name;`
+
 or
+
 `CREATE DATABASE IF NOT EXISTS database_name;`
 
 ### List of all databases
@@ -36,7 +38,9 @@ or
 
 ### Change user password
 `ALTER USER 'userName'@'localhost' IDENTIFIED BY 'New-Password-Here'`
+
 or
+
 `UPDATE mysql.user SET Password=PASSWORD('new-password-here') WHERE User='user-name-here' AND Host='host-name-here';`
 
 ### Reload privileges
