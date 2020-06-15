@@ -8,6 +8,12 @@ or
 ### List of all databases
 `SHOW DATABASES;`
 
+### Delete a database
+`DROP DATABASE database_name;`
+
+### Show all tables
+`SHOW TABLES;`
+
 ## USERS
 
 ### List of users
