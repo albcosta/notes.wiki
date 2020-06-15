@@ -37,5 +37,7 @@ or
 ### Change user password
 `ALTER USER 'userName'@'localhost' IDENTIFIED BY 'New-Password-Here'`
 or
-UPDATE mysql.user SET Password=PASSWORD('new-password-here') WHERE User='user-name-here' AND Host='host-name-here';
+`UPDATE mysql.user SET Password=PASSWORD('new-password-here') WHERE User='user-name-here' AND Host='host-name-here';`
 
+### Reload privileges
+`FLUSH PRIVILEGES;`
