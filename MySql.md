@@ -1,3 +1,12 @@
+## DATABASES
+
+### Create a database
+`CREATE DATABASE database_name;`
+or
+`CREATE DATABASE IF NOT EXISTS database_name;`
+
+### List of all databases
+`SHOW DATABASES;`
 
 ## USERS
 
