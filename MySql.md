@@ -13,4 +13,8 @@
 ### Revoke permissions to a MySQL user account
 `REVOKE ALL PRIVILEGES ON database_name.* TO 'database_user'@'localhost';`
 
+### Show permissions assigned to a user account
+`SHOW GRANTS FOR 'database_user'@'localhost';`
+
+
 
