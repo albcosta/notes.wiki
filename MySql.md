@@ -14,6 +14,9 @@ or
 ### Show all tables
 `SHOW TABLES;`
 
+### Show table fields
+`DESCRIBE pet;`
+
 ## USERS
 
 ### List of users
