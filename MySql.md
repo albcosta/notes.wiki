@@ -1,3 +1,6 @@
+### Connect to database
+`mysql -u USERNAME -p`
+
 ## DATABASES
 
 ### Create a database
