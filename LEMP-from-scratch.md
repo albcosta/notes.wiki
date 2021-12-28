@@ -9,6 +9,8 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQ ... +WUMT40AUJLhqVw== email@gmail.com
 
 # Firewall
 
+https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-18-04
+
 /etc# sudo ufw status -> Status: inactive
 
 Attenzione: se attivi il firewall non potrai più connetterti via SSH,
@@ -58,6 +60,6 @@ sudo service nginx status
 
 sudo ufw allow 80
 
-
+# Nginx
 
 
