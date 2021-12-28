@@ -68,6 +68,10 @@ sudo apt install mariadb-server
 
 sudo mysql_secure_installation
 
+Per verificare se il servizio è attivo:
+
+sudo systemctl status mariadb
+
 Per accedere alla console di MariaDB:
 
 sudo mariadb
@@ -75,4 +79,5 @@ sudo mariadb
 Per visualizzare i db:
 
 show databases;
+
 
