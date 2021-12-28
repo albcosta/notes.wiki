@@ -225,3 +225,7 @@ Save and exit the file.
 
 ## Disable Server Tokens
 
+Edit nginx.conf and add this content row:
+
+server_tokens off;
+
