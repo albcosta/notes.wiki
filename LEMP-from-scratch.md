@@ -117,21 +117,31 @@ And stop eventually service not necessary.
 
 ## NGINX should run as a non-root user
 
+Create nginx user
+
 sudo useradd -r -s /bin/false nginx
+
+passwd nginx
 
 Edit the user in file /etc/nginx/nginx.conf
 
 user nginx;
 
-The create a user for the web site to serve:
+Then create a user for the web site to serve:
 
-useradd mywebsite
+sudo useradd -r -s /bin/false mywebsite
 
 passwd mywebsite
 
+Add user to nginx group
+
 usermod -a -G mywebsite nginx
 
+Create website root directory
+
 sudo mkdir /var/www/mywebsite
+
+Edit directory permissions, owner is website user with 770
 
 sudo chown -R mywebsite:mywebsite /var/www/mywebsite
 
@@ -145,9 +155,73 @@ Delete the default pool
 
 sudo rm /etc/php/8.0/fpm/pool.d/www.conf
 
+Edit the mywebsite pool
+
 sudo nano /etc/php/8.0/fpm/pool.d/fpm-mywebsite.conf
 
+Change four lines:
 
+Change the top line inside the brackets that sets the pool name from [www] to [mywebsite].
+
+Change the line user = www-data to user = mywebsite.
+
+Change the line group = www-data to group = mywebsite.
+
+Change the line listen = /var/run/php/php7.4-fpm.sock to listen = /var/run/php/php7.4-mywebsite-fpm.sock.
+
+Restart php-fpm service and check status
+
+sudo service php8.0-fpm restart
+
+sudo service php8.0-fpm status
+
+You should see
+
+CGroup: /system.slice/php8.0-fpm.service
+         ├─70796 php-fpm: master process (/etc/php/7.4/fpm/php-fpm.conf)
+         ├─70807 php-fpm: pool mywebsite
+         ├─70808 php-fpm: pool mywebsite
+
+Create the Nginx Sites
+
+sudo nano /etc/nginx/sites-available/mywebsite
+
+`server {`
+    `server_name mywebsite.com;`
+
+    `access_log /var/log/nginx/mywebsite.access.log;`
+    `error_log /var/log/nginx/mywebsite.error.log;`
+
+    `root /var/www/mywebsite;`
+
+    `index index.php;`
+
+    `try_files $uri $uri/ /index.php?$query_string;`
+
+    `location ~ \.php$ {`
+            `fastcgi_pass unix:/var/run/php/php7.4-fpm-mywebsite.sock;`
+            `include snippets/fastcgi-php.conf;`
+    `}`
+`}`
+
+Create link from site available to site enabled:
+
+sudo ln -s /etc/nginx/sites-available/mywebsite/etc/nginx/sites-enabled/mywebsite
+
+Restart nginx
+
+sudo service nginx restart
+
+Test configuration
+
+nano /var/www/mywebsite/index.php
+
+with the content
+
+<?php
+phpinfo();
+
+Save and exit the file.
 
 
 ## Disable Server Tokens
