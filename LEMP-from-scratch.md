@@ -97,9 +97,7 @@ sudo apt install php8.0-fpm
 Configure NGINX proxy requests to Php-Fpm
 
 `server {
-
     # . . . other code
-
     location ~ \.php$ {
         include snippets/fastcgi-php.conf;
         fastcgi_pass unix:/run/php/php8.0-fpm.sock;
