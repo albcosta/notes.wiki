@@ -29,25 +29,33 @@ Attenzione: se attivi il firewall non potrai più connetterti via SSH,
 prima di attivarlo aggiungi OpenSSH alle applicazioni consentite
 
 Digitando:
+
 sudo ufw app list
+
 dovresti visuallizzare:
-Available applications:
-  OpenSSH
+
+Available applications: OpenSSH
 
 Quindi digita:
+
 sudo ufw allow OpenSSH
 
 In alternativa si può abilitare direttamente il servizio ssh:
+
 sudo ufw allow ssh
+
 oppure abilitare la porta:
+
 sudo ufw allow 22
 
 Lanciando
+
 sudo ufw show added
 
 dovresti poter vedere la nuova regola aggiunta.
 
 Ora si puoi abilitare il firewall:
+
 sudo ufw enable
 
 
