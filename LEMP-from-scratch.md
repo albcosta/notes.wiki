@@ -229,3 +229,8 @@ Edit nginx.conf and add this content row:
 
 server_tokens off;
 
+## Secure Nginx from Clickjacking with X-FRAME-OPTIONS
+
+Edit nginx.conf and add this content row:
+
+add_header X-Frame-Options "SAMEORIGIN";
