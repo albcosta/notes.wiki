@@ -13,3 +13,22 @@ sudo apt update
 sudo apt install nginx
 
 sudo service nginx start
+sudo service nginx stop
+sudo service nginx status
+
+# Firewall
+
+/etc# sudo ufw status -> Status: inactive
+
+Attenzione: se attivi il firewall non potrai più connetterti via SSH,
+prima di attivarlo aggiungi OpenSSH alle applicazioni consentite
+
+Digitando:
+sudo ufw app list
+dovresti visuallizzare:
+Available applications:
+  OpenSSH
+
+Quindi digita:
+sudo ufw allow OpenSSH
+
