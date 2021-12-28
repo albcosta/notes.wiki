@@ -234,3 +234,33 @@ server_tokens off;
 Edit nginx.conf and add this content row:
 
 add_header X-Frame-Options "SAMEORIGIN";
+
+## Restrict access to website admin area
+
+By IP
+
+`location /wp-admin {`
+
+    `# allow access from one IP and an additional IP range,`
+    `# and block everything else`
+    `allow 1.2.3.4;`
+    `allow 192.168.0.0/24;`
+    `deny all;`
+`}`
+
+By Password
+
+`location /wp-admin {`
+    `auth_basic "Admin Area";`
+    `auth_basic_user_file /path/to/.htpasswd;`
+`}`
+
+Where the contents of .htpasswd looks something like:
+
+user1:password1
+user2:password2
+user3:password3
+
+## Securing SSL/TLS
+
+
