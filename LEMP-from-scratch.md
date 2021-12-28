@@ -32,3 +32,21 @@ Available applications:
 Quindi digita:
 sudo ufw allow OpenSSH
 
+In alternativa si può abilitare direttamente il servizio ssh:
+sudo ufw allow ssh
+oppure abilitare la porta:
+sudo ufw allow 22
+
+Lanciando
+sudo ufw show added
+
+dovresti poter vedere la nuova regola aggiunta.
+
+Ora si puoi abilitare il firewall:
+sudo ufw enable
+
+
+
+
+
+
