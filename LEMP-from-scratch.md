@@ -10,11 +10,16 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQ ... +WUMT40AUJLhqVw== email@gmail.com
 # Nginx
 
 sudo apt update
+
 sudo apt install nginx
 
 sudo service nginx start
+
 sudo service nginx stop
+
 sudo service nginx status
+
+sudo ufw allow 80
 
 # Firewall
 
