@@ -123,7 +123,29 @@ Edit the user in file /etc/nginx/nginx.conf
 
 user nginx;
 
+The create a user for the web site to serve:
 
+useradd mywebsite
+
+passwd mywebsite
+
+usermod -a -G mywebsite nginx
+
+sudo mkdir /var/www/mywebsite
+
+sudo chown -R mywebsite:mywebsite /var/www/mywebsite
+
+sudo chmod 770 /var/www/mywebsite
+
+Create New PHP-FPM Pools
+
+sudo cp /etc/php/8.0/fpm/pool.d/www.conf /etc/php/8.0/fpm/pool.d/mywebsite.conf
+
+Delete the default pool
+
+sudo rm /etc/php/8.0/fpm/pool.d/www.conf
+
+sudo nano /etc/php/8.0/fpm/pool.d/fpm-mywebsite.conf
 
 
 
