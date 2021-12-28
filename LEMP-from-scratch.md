@@ -60,6 +60,19 @@ sudo service nginx status
 
 sudo ufw allow 80
 
-# Nginx
+# MariaDB
 
+sudo apt update
+
+sudo apt install mariadb-server
+
+sudo mysql_secure_installation
+
+Per accedere alla console di MariaDB:
+
+sudo mariadb
+
+Per visualizzare i db:
+
+show databases;
 
