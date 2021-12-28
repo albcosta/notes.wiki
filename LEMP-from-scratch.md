@@ -218,8 +218,8 @@ nano /var/www/mywebsite/index.php
 
 with the content
 
-<?php
-phpinfo();
+`<?php`
+`phpinfo();`
 
 Save and exit the file.
 
