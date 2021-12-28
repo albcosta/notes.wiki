@@ -107,4 +107,25 @@ Configure NGINX proxy requests to Php-Fpm
 
 }`
 
+# Secure Ubuntu
 
+## Disabling unused services
+
+apt install net-tools
+
+And stop eventually service not necessary.
+
+## NGINX should run as a non-root user
+
+sudo useradd -r -s /bin/false nginx
+
+Edit the user in file /etc/nginx/nginx.conf
+
+user nginx;
+
+
+
+
+
+
+## Disable Server Tokens
