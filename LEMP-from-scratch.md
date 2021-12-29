@@ -106,6 +106,10 @@ Per visualizzare i db:
 
 `show databases;`
 
+`CREATE USER 'mywebsite'@'localhost' IDENTIFIED BY 'password';`
+`GRANT ALL PRIVILEGES ON *.* TO 'mywebsite'@'localhost';`
+`FLUSH PRIVILEGES;`
+
 # Php
 
 `sudo apt install software-properties-common`
@@ -320,4 +324,7 @@ TODO: complete this section
 Install globally
 
 `mv composer.phar /usr/local/bin/composer`
+
+# Node.js
+
 
