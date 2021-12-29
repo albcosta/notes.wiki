@@ -60,6 +60,22 @@ sudo service nginx status
 
 sudo ufw allow 80
 
+# Disable root user
+
+useradd -m -c "Admin User" admin -s /bin/bash 
+
+passwd admin
+
+usermod -aG sudo admin
+
+In ~ directory create the folder .ssh and the file authorized_keys that contain the client key.
+
+mkdir ~/.ssh
+
+touch authorized_keys
+
+and paste the key
+
 # MariaDB
 
 sudo apt update
