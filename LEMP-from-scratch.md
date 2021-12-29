@@ -299,7 +299,7 @@ TODO: complete this section
 
 # PHP extensions for Laravel
 
-apt install php8.0-bcmath php8.0-mbstring 
+apt install php8.0-bcmath php8.0-mbstring php8.0-xml php8.0-gd php8.0-zip
 
 # Composer
 
