@@ -137,7 +137,7 @@ Configure NGINX proxy requests to Php-Fpm
 
 ## Disabling unused services
 
-apt install net-tools
+`apt install net-tools`
 
 And stop eventually service not necessary.
 
@@ -145,45 +145,45 @@ And stop eventually service not necessary.
 
 Create nginx user
 
-sudo useradd -r -s /bin/false nginx
+`sudo useradd -r -s /bin/false nginx`
 
-passwd nginx
+`passwd nginx`
 
 Edit the user in file /etc/nginx/nginx.conf
 
-user nginx;
+`user nginx;`
 
 Then create a user for the web site to serve:
 
-sudo useradd -r -s /bin/false mywebsite
+`sudo useradd -r -s /bin/false mywebsite`
 
-passwd mywebsite
+`passwd mywebsite`
 
 Add user to nginx group
 
-usermod -a -G mywebsite nginx
+`usermod -a -G mywebsite nginx`
 
 Create website root directory
 
-sudo mkdir /var/www/mywebsite
+`sudo mkdir /var/www/mywebsite`
 
 Edit directory permissions, owner is website user with 770
 
-sudo chown -R mywebsite:mywebsite /var/www/mywebsite
+`sudo chown -R mywebsite:mywebsite /var/www/mywebsite`
 
-sudo chmod 770 /var/www/mywebsite
+`sudo chmod 770 /var/www/mywebsite`
 
 Create New PHP-FPM Pools
 
-sudo cp /etc/php/8.0/fpm/pool.d/www.conf /etc/php/8.0/fpm/pool.d/mywebsite.conf
+`sudo cp /etc/php/8.0/fpm/pool.d/www.conf /etc/php/8.0/fpm/pool.d/mywebsite.conf`
 
 Delete the default pool
 
-sudo rm /etc/php/8.0/fpm/pool.d/www.conf
+`sudo rm /etc/php/8.0/fpm/pool.d/www.conf`
 
 Edit the mywebsite pool
 
-sudo nano /etc/php/8.0/fpm/pool.d/fpm-mywebsite.conf
+`sudo nano /etc/php/8.0/fpm/pool.d/fpm-mywebsite.conf`
 
 Change four lines:
 
@@ -197,9 +197,9 @@ Change the line listen = /var/run/php/php7.4-fpm.sock to listen = /var/run/php/p
 
 Restart php-fpm service and check status
 
-sudo service php8.0-fpm restart
+`sudo service php8.0-fpm restart`
 
-sudo service php8.0-fpm status
+`sudo service php8.0-fpm status`
 
 You should see
 
