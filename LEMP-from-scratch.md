@@ -303,6 +303,8 @@ apt install php8.0-bcmath php8.0-mbstring
 
 # Composer
 
+sudo apt install php-curl
+
 sudo apt install php-cli
 
 sudo apt install unzip
