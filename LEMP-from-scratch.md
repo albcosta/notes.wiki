@@ -261,6 +261,16 @@ user1:password1
 user2:password2
 user3:password3
 
-## Securing SSL/TLS
+# Securing SSL/TLS
+
+sudo snap install --classic certbot
+
+sudo ln -s /snap/bin/certbot /usr/bin/certbot
+
+sudo certbot --nginx
+
+TODO: complete this section
+
+
 
 
