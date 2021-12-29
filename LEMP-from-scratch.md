@@ -74,7 +74,17 @@ mkdir ~/.ssh
 
 touch authorized_keys
 
-and paste the key
+and paste the key.
+
+cd /etc/ssh/
+
+nano sshd_config
+
+#PermitRootLogin yes
+
+AllowUsers admin
+
+sudo service ssh restart
 
 # MariaDB
 
