@@ -68,7 +68,7 @@ passwd admin
 
 usermod -aG sudo admin
 
-In ~ directory create the folder .ssh and the file authorized_keys that contain the client key.
+In ~ directory (è la home dell'utente) creare la cartella .ssh e il file authorized_keys che contiene la chiave pubblica del client.
 
 mkdir ~/.ssh
 
