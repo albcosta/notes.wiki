@@ -5,20 +5,20 @@ Le chiavi registrate nel server si trovano nella directory .ssh nel file authori
 
 Copiare l'intera chiave pubblica nel file authorized_keys.
 
-ssh-rsa AAAAB3NzaC1yc2EAAAADAQ ... +WUMT40AUJLhqVw== email@gmail.com
+`ssh-rsa AAAAB3NzaC1yc2EAAAADAQ ... +WUMT40AUJLhqVw== email@gmail.com`
 
 # Firewall
 
 https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-with-ufw-on-ubuntu-18-04
 
-/etc# sudo ufw status -> Status: inactive
+`/etc# sudo ufw status` -> Status: inactive
 
 Attenzione: se attivi il firewall non potrai più connetterti via SSH,
 prima di attivarlo aggiungi OpenSSH alle applicazioni consentite
 
 Digitando:
 
-sudo ufw app list
+`sudo ufw app list`
 
 dovresti visuallizzare:
 
@@ -26,99 +26,99 @@ Available applications: OpenSSH
 
 Quindi digita:
 
-sudo ufw allow OpenSSH
+`sudo ufw allow OpenSSH`
 
 In alternativa si può abilitare direttamente il servizio ssh:
 
-sudo ufw allow ssh
+`sudo ufw allow ssh`
 
 oppure abilitare la porta:
 
-sudo ufw allow 22
+`sudo ufw allow 22`
 
 Lanciando
 
-sudo ufw show added
+`sudo ufw show added`
 
 dovresti poter vedere la nuova regola aggiunta.
 
 Ora si puoi abilitare il firewall:
 
-sudo ufw enable
+`sudo ufw enable`
 
 # Nginx
 
-sudo apt update
+`sudo apt update`
 
-sudo apt install nginx
+`sudo apt install nginx`
 
-sudo service nginx start
+`sudo service nginx start`
 
-sudo service nginx stop
+`sudo service nginx stop`
 
-sudo service nginx status
+`sudo service nginx status`
 
-sudo ufw allow 80
+`sudo ufw allow 80`
 
 # Disable root user
 
-useradd -m -c "Admin User" admin -s /bin/bash 
+`useradd -m -c "Admin User" admin -s /bin/bash `
 
-passwd admin
+`passwd admin`
 
-usermod -aG sudo admin
+`usermod -aG sudo admin`
 
 In ~ directory (è la home dell'utente) creare la cartella .ssh e il file authorized_keys che contiene la chiave pubblica del client.
 
-mkdir ~/.ssh
+`mkdir ~/.ssh`
 
-touch authorized_keys
+`touch authorized_keys`
 
 and paste the key.
 
-cd /etc/ssh/
+`cd /etc/ssh/`
 
-nano sshd_config
+`nano sshd_config`
 
-#PermitRootLogin yes
+`#PermitRootLogin yes`
 
-AllowUsers admin
+`AllowUsers admin`
 
-sudo service ssh restart
+`sudo service ssh restart`
 
 # MariaDB
 
-sudo apt update
+`sudo apt update`
 
-sudo apt install mariadb-server
+`sudo apt install mariadb-server`
 
-sudo mysql_secure_installation
+`sudo mysql_secure_installation`
 
 Per verificare se il servizio è attivo:
 
-sudo systemctl status mariadb
+`sudo systemctl status mariadb`
 
 Per accedere alla console di MariaDB:
 
-sudo mariadb
+`sudo mariadb`
 
 Per visualizzare i db:
 
-show databases;
+`show databases;`
 
 # Php
 
-sudo apt install software-properties-common
+`sudo apt install software-properties-common`
 
-sudo add-apt-repository ppa:ondrej/php
+`sudo add-apt-repository ppa:ondrej/php`
 
-sudo apt update
+`sudo apt update`
 
-sudo apt install php8.0
+`sudo apt install php8.0`
 
 # Php-Fpm
 
-sudo apt install php8.0-fpm
+`sudo apt install php8.0-fpm`
 
 Configure NGINX proxy requests to Php-Fpm
 
@@ -210,7 +210,7 @@ CGroup: /system.slice/php8.0-fpm.service
 
 Create the Nginx Sites
 
-sudo nano /etc/nginx/sites-available/mywebsite
+`sudo nano /etc/nginx/sites-available/mywebsite`
 
 `server {`
     `server_name mywebsite.com;`
@@ -232,15 +232,15 @@ sudo nano /etc/nginx/sites-available/mywebsite
 
 Create link from site available to site enabled:
 
-sudo ln -s /etc/nginx/sites-available/mywebsite/etc/nginx/sites-enabled/mywebsite
+`sudo ln -s /etc/nginx/sites-available/mywebsite/etc/nginx/sites-enabled/mywebsite`
 
 Restart nginx
 
-sudo service nginx restart
+`sudo service nginx restart`
 
 Test configuration
 
-nano /var/www/mywebsite/index.php
+`nano /var/www/mywebsite/index.php`
 
 with the content
 
@@ -253,13 +253,13 @@ Save and exit the file.
 
 Edit nginx.conf and add this content row:
 
-server_tokens off;
+`server_tokens off;`
 
 ## Secure Nginx from Clickjacking with X-FRAME-OPTIONS
 
 Edit nginx.conf and add this content row:
 
-add_header X-Frame-Options "SAMEORIGIN";
+`add_header X-Frame-Options "SAMEORIGIN";`
 
 ## Restrict access to website admin area
 
@@ -299,25 +299,25 @@ TODO: complete this section
 
 # PHP extensions for Laravel
 
-apt install php8.0-bcmath php8.0-mbstring php8.0-xml php8.0-gd php8.0-zip
+`sudo apt install php8.0-bcmath php8.0-mbstring php8.0-xml php8.0-gd php8.0-zip`
 
 # Composer
 
-sudo apt install php-curl
+`sudo apt install php-curl`
 
-sudo apt install php-cli
+`sudo apt install php-cli`
 
-sudo apt install unzip
+`sudo apt install unzip`
 
-php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+`php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"`
 
-php -r "if (hash_file('sha384', 'composer-setup.php') === '906a84df04cea2aa72f40b5f787e49f22d4c2f19492ac310e8cba5b96ac8b64115ac402c8cd292b8a03482574915d1a8') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
+`php -r "if (hash_file('sha384', 'composer-setup.php') === '906a84df04cea2aa72f40b5f787e49f22d4c2f19492ac310e8cba5b96ac8b64115ac402c8cd292b8a03482574915d1a8') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"`
 
-php composer-setup.php
+`php composer-setup.php`
 
-php -r "unlink('composer-setup.php');"
+`php -r "unlink('composer-setup.php');"`
 
 Install globally
 
-mv composer.phar /usr/local/bin/composer
+`mv composer.phar /usr/local/bin/composer`
 
