@@ -328,7 +328,10 @@ Install globally
 # Node.js
 
 `curl -fsSL https://deb.nodesource.com/setup_17.x | sudo -E bash -`
+
 `sudo apt-get install -y nodejs`
 
+`sudo apt install python2`
 
+`sudo apt install build-essential`
 
