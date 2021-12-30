@@ -1,4 +1,5 @@
 # SSH
+
 Si deve registrare sul server la chiave pubblica del client che si vuole connettere.
 
 Le chiavi registrate nel server si trovano nella directory .ssh nel file authorized_keys.
@@ -46,21 +47,7 @@ Ora si puoi abilitare il firewall:
 
 `sudo ufw enable`
 
-# Nginx
-
-`sudo apt update`
-
-`sudo apt install nginx`
-
-`sudo service nginx start`
-
-`sudo service nginx stop`
-
-`sudo service nginx status`
-
-`sudo ufw allow 80`
-
-# Disable root user
+# Disable root user SSH
 
 `useradd -m -c "Admin User" admin -s /bin/bash `
 
@@ -86,66 +73,21 @@ and paste the key.
 
 `sudo service ssh restart`
 
-# MariaDB
+# Preliminaries
 
-`sudo apt update`
+`sudo apt install build-essential`
 
-`sudo apt install mariadb-server`
+# Nginx
 
-`sudo mysql_secure_installation`
+Installazione
 
-Per verificare se il servizio è attivo:
+`sudo apt install nginx`
 
-`sudo systemctl status mariadb`
+Abilitazione Firewall
 
-Per accedere alla console di MariaDB:
+`sudo ufw allow 80`
 
-`sudo mariadb`
-
-Per visualizzare i db:
-
-`show databases;`
-
-`CREATE USER 'mywebsite'@'localhost' IDENTIFIED BY 'password';`
-`GRANT ALL PRIVILEGES ON *.* TO 'mywebsite'@'localhost';`
-`FLUSH PRIVILEGES;`
-
-# Php
-
-`sudo apt install software-properties-common`
-
-`sudo add-apt-repository ppa:ondrej/php`
-
-`sudo apt update`
-
-`sudo apt install php8.0`
-
-# Php-Fpm
-
-`sudo apt install php8.0-fpm`
-
-Configure NGINX proxy requests to Php-Fpm
-
-`server {
-
-    # . . . other code
-
-    location ~ \.php$ {
-        include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/run/php/php8.0-fpm.sock;
-    }
-
-}`
-
-# Secure Ubuntu
-
-## Disabling unused services
-
-`apt install net-tools`
-
-And stop eventually service not necessary.
-
-## NGINX should run as a non-root user
+NGINX should run as a non-root user
 
 Create nginx user
 
@@ -156,6 +98,101 @@ Create nginx user
 Edit the user in file /etc/nginx/nginx.conf
 
 `user nginx;`
+
+## Disable Server Tokens
+
+Edit nginx.conf and add this content row:
+
+`server_tokens off;`
+
+## Secure Nginx from Clickjacking with X-FRAME-OPTIONS
+
+Edit nginx.conf and add this content row:
+
+`add_header X-Frame-Options "SAMEORIGIN";`
+
+# MariaDB
+
+Installazione
+
+`sudo apt install mariadb-server`
+
+Sicurezza
+
+`sudo mysql_secure_installation`
+
+Per accedere alla console di MariaDB:
+
+`sudo mariadb`
+
+Creazione nuovo utente
+
+`CREATE USER 'mywebsite'@'localhost' IDENTIFIED BY 'password';`
+`GRANT ALL PRIVILEGES ON *.* TO 'mywebsite'@'localhost';`
+`FLUSH PRIVILEGES;`
+
+# Php
+
+Installazione tools per aggiungere ppa
+
+`sudo apt install software-properties-common`
+
+Aggiunta del ppa
+
+`sudo add-apt-repository ppa:ondrej/php`
+
+Aggiornamento repository
+
+`sudo apt update`
+
+Installazione
+
+`sudo apt install php8.1`
+
+# Php-Fpm
+
+Installazione
+
+`sudo apt install php8.1-fpm`
+
+Configure NGINX proxy requests to Php-Fpm
+
+`server {
+        listen 80;
+        listen [::]:80;
+
+        root /var/www/mywebsite/public;
+
+        index index.php;
+
+        server_name platform.com;
+
+        location ~ \.php$ {
+            include snippets/fastcgi-php.conf;
+            fastcgi_pass unix:/var/run/php/php8.1-mywebsite-fpm.sock;
+        }
+}`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Add a website
 
 Then create a user for the web site to serve:
 
@@ -201,18 +238,18 @@ Change the line listen = /var/run/php/php7.4-fpm.sock to listen = /var/run/php/p
 
 Restart php-fpm service and check status
 
-`sudo service php8.0-fpm restart`
+`sudo service php8.1-fpm restart`
 
-`sudo service php8.0-fpm status`
+`sudo service php8.1-fpm status`
 
 You should see
 
 CGroup: /system.slice/php8.0-fpm.service
-         ├─70796 php-fpm: master process (/etc/php/7.4/fpm/php-fpm.conf)
+         ├─70796 php-fpm: master process (/etc/php/8.1/fpm/php-fpm.conf)
          ├─70807 php-fpm: pool mywebsite
          ├─70808 php-fpm: pool mywebsite
 
-Create the Nginx Sites
+Create the Nginx Site
 
 `sudo nano /etc/nginx/sites-available/mywebsite`
 
@@ -229,12 +266,12 @@ Create the Nginx Sites
     `try_files $uri $uri/ /index.php?$query_string;`
 
     `location ~ \.php$ {`
-            `fastcgi_pass unix:/var/run/php/php7.4-fpm-mywebsite.sock;`
+            `fastcgi_pass unix:/var/run/php/php8.1-fpm-mywebsite.sock;`
             `include snippets/fastcgi-php.conf;`
     `}`
 `}`
 
-Create link from site available to site enabled:
+Create link from site availables to site enableds:
 
 `sudo ln -s /etc/nginx/sites-available/mywebsite/etc/nginx/sites-enabled/mywebsite`
 
@@ -253,61 +290,13 @@ with the content
 
 Save and exit the file.
 
-## Disable Server Tokens
+# PHP useful extensions for Laravel
 
-Edit nginx.conf and add this content row:
-
-`server_tokens off;`
-
-## Secure Nginx from Clickjacking with X-FRAME-OPTIONS
-
-Edit nginx.conf and add this content row:
-
-`add_header X-Frame-Options "SAMEORIGIN";`
-
-## Restrict access to website admin area
-
-By IP
-
-`location /wp-admin {`
-
-    `# allow access from one IP and an additional IP range,`
-    `# and block everything else`
-    `allow 1.2.3.4;`
-    `allow 192.168.0.0/24;`
-    `deny all;`
-`}`
-
-By Password
-
-`location /wp-admin {`
-    `auth_basic "Admin Area";`
-    `auth_basic_user_file /path/to/.htpasswd;`
-`}`
-
-Where the contents of .htpasswd looks something like:
-
-user1:password1
-user2:password2
-user3:password3
-
-# Securing SSL/TLS
-
-sudo snap install --classic certbot
-
-sudo ln -s /snap/bin/certbot /usr/bin/certbot
-
-sudo certbot --nginx
-
-TODO: complete this section
-
-# PHP extensions for Laravel
-
-`sudo apt install php8.0-bcmath php8.0-mbstring php8.0-xml php8.0-gd php8.0-zip php8.0-mysql`
+`sudo apt install php8.1-bcmath php8.1-mbstring php8.1-xml php8.1-gd php8.1-zip php8.1-mysql`
 
 # Composer
 
-`sudo apt install php-curl`
+`sudo apt install php8.1-curl`
 
 `sudo apt install php-cli`
 
@@ -327,11 +316,6 @@ Install globally
 
 # Node.js
 
-`curl -fsSL https://deb.nodesource.com/setup_17.x | sudo -E bash -`
+`curl -fsSL https://deb.nodesource.com/setup_16.x | sudo -E bash -`
 
 `sudo apt-get install -y nodejs`
-
-`sudo apt install python2`
-
-`sudo apt install build-essential`
-
